@@ -150,8 +150,8 @@ export function rankSnapshot(snap: { games: Game[] }, p: Params = DEFAULTS): str
 }
 
 function main(): void {
-  const inDir = '/input';
-  const outDir = '/output';
+  const inDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   const files = readdirSync(inDir).filter((f) => f.endsWith('.in')).sort();
   if (files.length === 0) return;
   const file = files[0];
